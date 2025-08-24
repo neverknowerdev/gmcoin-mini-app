@@ -188,8 +188,8 @@ export default function CryptoWalletDashboard() {
                 <div className="bg-gradient-to-r from-orange-600 to-orange-500 h-3 w-24 rounded-full mb-2"></div>
                 <div className="text-white font-bold text-2xl">956K</div>
                 <div className="text-white text-sm font-medium flex items-center justify-center">
-                  <span>GMs on</span>
-                  <span className="inline-block w-4 h-4 bg-gradient-to-br from-purple-500 to-pink-500 rounded-sm ml-1.5"></span>
+                  <span>GMs on </span>
+                  <img src="/images/farcaster.png" alt="Achievement trophy" className="w-4 h-4 ml-1" />
                 </div>
               </div>
             </div>
@@ -199,7 +199,7 @@ export default function CryptoWalletDashboard() {
           {/* Streak Card */}
           <div className="bg-white/10 backdrop-blur-md rounded-3xl p-6 border border-white/20">
             <div className="flex justify-between items-end mb-5">
-              <div className="flex space-x-2">
+              <div className="flex space-x-5">
                 {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, index) => {
                   const heights = [100, 150, 125, 180, 0, 0, 0];
                   const maxHeight = 180;
@@ -223,40 +223,40 @@ export default function CryptoWalletDashboard() {
             </div>
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <div className="w-14 h-14 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-full flex items-center justify-center shadow-lg">
-                  <span className="text-3xl">🌻</span>
-                </div>
+                {/* <div className="w-14 h-14 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-full flex items-center justify-center shadow-lg"> */}
+                  {/* <span className="text-3xl">🌻</span> */}
+                  <img src="/images/sun.png" alt="Achievement trophy" className="w-14 h-14" />
+
+                {/* </div> */}
                 <div>
                   <div className="text-white text-3xl font-bold">30</div>
                   <div className="text-white/90 text-sm font-medium">Days streak</div>
                 </div>
               </div>
-              <div className="text-right">
-                <div className="text-white font-semibold mb-2">Intermediate</div>
-                <div className="flex justify-end">
-                  <div className="w-10 h-10 bg-gradient-to-br from-gray-600 to-gray-700 rounded-full flex items-center justify-center">
-                    <span className="text-xl">🎯</span>
-                  </div>
+              <div className="flex items-center">
+                <div className="text-white font-semibold">Intermediate</div>
+                <div className="w-6 h-6 bg-gradient-to-br from-gray-600 to-gray-700 rounded-full flex items-center justify-center ml-4">
+                  <img src="/images/trophy.png" alt="Achievement trophy" className="w-4 h-4" />
                 </div>
               </div>
             </div>
           </div>
 
           {/* Mining Difficulty Card */}
-          <div className="bg-gradient-to-r from-orange-500 to-yellow-500 rounded-3xl p-6 shadow-lg">
+          <div className="bg-white/10 backdrop-blur-md rounded-3xl p-6 border border-white/20">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <div className="w-16 h-16 bg-gradient-to-br from-yellow-300 to-orange-300 rounded-full flex items-center justify-center shadow-lg animate-pulse">
-                  <span className="text-4xl">☀️</span>
-                </div>
-                <div className="flex flex-col">
+                {/* <div className="w-16 h-16 bg-gradient-to-br from-yellow-300 to-orange-300 rounded-full flex items-center justify-center shadow-lg animate-pulse"> */}
+                <img src="/images/standingSun.png" alt="Achievement trophy" className="w-20 h-16" />
+                {/* </div> */}
+                {/* <div className="flex flex-col">
                   <span className="text-2xl">✋</span>
-                </div>
+                </div> */}
               </div>
               <div className="text-right">
                 <div className="text-white text-4xl font-bold mb-1">5,327</div>
-                <div className="text-white/90 text-base font-medium">Mining</div>
-                <div className="text-white/90 text-base font-medium">Difficulty</div>
+                <div className="text-black text-base font-medium">Mining</div>
+                <div className="text-black text-base font-medium">Difficulty</div>
               </div>
             </div>
           </div>
@@ -266,33 +266,33 @@ export default function CryptoWalletDashboard() {
             <div className="flex justify-around items-center">
               <button className="flex flex-col items-center space-y-2 group">
                 <div className="w-8 h-8 flex items-center justify-center">
-                  <svg className="w-6 h-6 text-orange-500" fill="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
                   </svg>
                 </div>
-                <span className="text-white text-xs font-medium">Home</span>
+                <span className="text-black text-xs font-medium">Home</span>
               </button>
               <button className="flex flex-col items-center space-y-2 group">
                 <div className="w-8 h-8 flex items-center justify-center">
                   <span className="text-2xl">💰</span>
                 </div>
-                <span className="text-white/70 text-xs font-medium">Earn</span>
+                <span className="text-black text-xs font-medium">Earn</span>
               </button>
               <button className="flex flex-col items-center space-y-2 group">
                 <div className="w-8 h-8 flex items-center justify-center">
-                  <svg className="w-6 h-6 text-white/70" fill="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM5 7h14v2H5zm0 4h14v2H5zm0 4h10v2H5z"/>
                   </svg>
                 </div>
-                <span className="text-white/70 text-xs font-medium">NFTs</span>
+                <span className="text-black text-xs font-medium">NFTs</span>
               </button>
               <button className="flex flex-col items-center space-y-2 group">
                 <div className="w-8 h-8 flex items-center justify-center">
-                  <svg className="w-6 h-6 text-white/70" fill="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
                   </svg>
                 </div>
-                <span className="text-white/70 text-xs font-medium">Profile</span>
+                <span className="text-black text-xs font-medium">Profile</span>
               </button>
             </div>
           </div>
