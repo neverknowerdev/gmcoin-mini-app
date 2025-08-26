@@ -5,8 +5,9 @@ import { sdk } from '@farcaster/miniapp-sdk'
 import Image from 'next/image'
 import OnboardingScreen from './components/OnboardingScreen'
 import CryptoWalletDashboard from './components/CryptoWalletDashboard'
+import TasksScreen from './components/TasksScreen'
 
-type Screen = 'launch' | 'onboarding' | 'dashboard'
+type Screen = 'launch' | 'onboarding' | 'dashboard' | 'tasks'
 
 export default function Home() {
   const [currentScreen, setCurrentScreen] = useState<Screen>('launch')
@@ -35,12 +36,24 @@ export default function Home() {
     setCurrentScreen('dashboard')
   }
 
+  const handleNavigateToEarn = () => {
+    setCurrentScreen('tasks')
+  }
+
+  const handleNavigateBack = () => {
+    setCurrentScreen('dashboard')
+  }
+
   if (currentScreen === 'onboarding') {
-    return <OnboardingScreen onConnectWallet={handleConnectWallet} />
+    return <OnboardingScreen onConnectWallet={handleConnectWallet} onNavigateToEarn={handleNavigateToEarn} />
   }
 
   if (currentScreen === 'dashboard') {
-    return <CryptoWalletDashboard />
+    return <CryptoWalletDashboard onNavigateToEarn={handleNavigateToEarn} />
+  }
+
+  if (currentScreen === 'tasks') {
+    return <TasksScreen onNavigateBack={handleNavigateBack} />
   }
 
   // Launch Screen

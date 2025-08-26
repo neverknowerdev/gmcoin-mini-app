@@ -90,7 +90,7 @@ function GradientBackground({ children, className = "" }: GradientBackgroundProp
   );
 }
 
-export default function CryptoWalletDashboard() {
+export default function CryptoWalletDashboard({ onNavigateToEarn }: { onNavigateToEarn?: () => void }) {
   return (
     <div className="min-h-screen h-screen">
       <GradientBackground>
@@ -272,7 +272,10 @@ export default function CryptoWalletDashboard() {
                 </div>
                 <span className="text-black text-xs font-medium">Home</span>
               </button>
-              <button className="flex flex-col items-center space-y-2 group">
+              <button 
+                onClick={onNavigateToEarn}
+                className="flex flex-col items-center space-y-2 group hover:bg-white/10 rounded-lg p-2 transition-colors"
+              >
                 <div className="w-8 h-8 flex items-center justify-center">
                   <span className="text-2xl">💰</span>
                 </div>

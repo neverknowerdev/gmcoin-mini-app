@@ -18,7 +18,7 @@ const onboardingSlides = [
   }
 ]
 
-export default function OnboardingScreen({ onConnectWallet }: { onConnectWallet: () => void }) {
+export default function OnboardingScreen({ onConnectWallet, onNavigateToEarn }: { onConnectWallet: () => void; onNavigateToEarn?: () => void }) {
   const [currentSlide, setCurrentSlide] = useState(0)
 
   useEffect(() => {
@@ -109,7 +109,7 @@ export default function OnboardingScreen({ onConnectWallet }: { onConnectWallet:
         </div>
         
         {/* Connect Wallet Button - Bottom */}
-        <div className="w-full max-w-md mx-auto pb-12">
+        <div className="w-full max-w-md mx-auto pb-4">
           <button
             onClick={onConnectWallet}
             className="w-full border-2 border-white/40 rounded-full py-5 px-8 text-black font-semibold text-xl hover:bg-white/10 transition-all duration-200"
@@ -121,6 +121,47 @@ export default function OnboardingScreen({ onConnectWallet }: { onConnectWallet:
           >
             Connect Wallet
           </button>
+        </div>
+        
+        {/* Bottom Navigation */}
+        <div className="w-full max-w-md mx-auto pb-8">
+          <div className="bg-white/10 backdrop-blur-md rounded-3xl p-5 border border-white/20">
+            <div className="flex justify-around items-center">
+              <button className="flex flex-col items-center space-y-2 group">
+                <div className="w-8 h-8 flex items-center justify-center">
+                  <svg className="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                  </svg>
+                </div>
+                <span className="text-black text-xs font-medium">Home</span>
+              </button>
+              <button 
+                onClick={onNavigateToEarn}
+                className="flex flex-col items-center space-y-2 group hover:bg-white/10 rounded-lg p-2 transition-colors"
+              >
+                <div className="w-8 h-8 flex items-center justify-center">
+                  <span className="text-2xl">💰</span>
+                </div>
+                <span className="text-black text-xs font-medium">Earn</span>
+              </button>
+              <button className="flex flex-col items-center space-y-2 group">
+                <div className="w-8 h-8 flex items-center justify-center">
+                  <svg className="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM5 7h14v2H5zm0 4h14v2H5zm0 4h10v2H5z"/>
+                  </svg>
+                </div>
+                <span className="text-black text-xs font-medium">NFTs</span>
+              </button>
+              <button className="flex flex-col items-center space-y-2 group">
+                <div className="w-8 h-8 flex items-center justify-center">
+                  <svg className="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                  </svg>
+                </div>
+                <span className="text-black text-xs font-medium">Profile</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
